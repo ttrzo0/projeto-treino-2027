@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101410">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Treino 2027">
+<title>Projeto Treino 2027</title>
+<style>
+:root{color-scheme:dark;--bg:#101410;--panel:#1a211c;--panel2:#222b25;--line:#303b33;--text:#f4f7f4;--muted:#a5b0a8;--green:#29bd70;--green2:#167a48}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));max-width:760px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 2px 18px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:2px}.brand{font-size:26px;font-weight:850;margin-top:4px}.brand span{color:var(--green)}.logo{font-size:25px;background:var(--panel2);padding:13px;border-radius:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:13px}.stat-label,.muted{color:var(--muted);font-size:12px}.stat{font-size:24px;font-weight:800;margin-top:5px}.section-title{font-weight:800;margin:4px 0 11px}.progress{height:9px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:10px 0 7px}.fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
+.days{display:flex;gap:7px;margin-bottom:13px}.day{flex:1;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 2px;font-weight:700;font-size:12px}.day.active{background:var(--green2);border-color:var(--green2)}
+.day-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.day-head h2{font-size:19px;margin:4px 0 2px}.exercise{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise input{width:20px;height:20px;accent-color:var(--green);flex-shrink:0}.exercise strong{display:block;font-size:14px}.exercise small{display:block;color:var(--muted);margin-top:4px}.exercise.done strong{text-decoration:line-through;color:var(--muted)}
+button{font:inherit;cursor:pointer}.btn{border:0;border-radius:11px;padding:12px 15px;font-weight:750;background:var(--green2);color:white}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btnrow{display:flex;gap:8px}.btnrow>*{flex:1}
+.timer{text-align:center;font-size:43px;font-weight:850;letter-spacing:2px;padding:8px}.presets{display:flex;justify-content:center;gap:8px;margin:6px 0 12px}.presets button{padding:8px 13px;border-radius:9px;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font-size:16px;min-width:0}.row{display:flex;gap:8px}.row input{flex:1}.routine{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.routine:last-child{border:0}.routine span:last-child{color:var(--muted);text-align:right}.notice{font-size:12px;line-height:1.55;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:11px;padding:8px}
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">SEU PAINEL DE TREINO</div><div class="brand">Projeto Treino <span>2027</span></div><div class="muted" style="margin-top:5px">Consistência acima de intensidade.</div></div><div class="logo">🏋️</div></header>
+<div class="grid">
+ <div class="card"><div class="stat-label">Dias concluídos</div><div class="stat" id="daysDone">0/5</div></div>
+ <div class="card"><div class="stat-label">Exercícios</div><div class="stat" id="exDone">0</div></div>
+ <div class="card"><div class="stat-label">Cardio</div><div class="stat" id="cardioTotal">0 min</div></div>
+</div>
+<section class="card"><div style="display:flex;justify-content:space-between"><strong>Progresso semanal</strong><strong id="percent" style="color:var(--green)">0%</strong></div><div class="progress"><div class="fill" id="weekFill"></div></div><div class="muted" id="weekMessage">Comece seu primeiro treino!</div></section>
+<div class="section-title">Sua semana</div><nav class="days" id="dayButtons"></nav>
+<section class="card">
+ <div class="day-head"><div><div class="eyebrow" id="dayLabel">SEGUNDA-FEIRA</div><h2 id="dayTitle">Peito, ombros e tríceps</h2><div class="muted">Marque os exercícios ao concluir.</div></div><div style="font-size:23px">💪</div></div>
+ <div id="exerciseList"></div><div class="progress"><div class="fill" id="dayFill"></div></div><div class="muted" id="dayCount">0/6 exercícios</div>
+ <button class="btn secondary" id="resetDay" style="width:100%;margin-top:12px">↻ Reiniciar marcações deste dia</button>
+</section>
+<section class="card"><div class="section-title">⏱ Cronômetro de descanso</div><div class="timer" id="clock">01:30</div><div class="presets"><button data-seconds="60">60 s</button><button data-seconds="90">90 s</button><button data-seconds="120">120 s</button></div><div class="btnrow"><button class="btn" id="startTimer">Iniciar</button><button class="btn secondary" id="pauseTimer">Pausar</button><button class="btn secondary" id="resetTimer">Zerar</button></div><div class="muted" id="timerStatus" style="text-align:center;margin-top:10px">Escolha seu intervalo.</div></section>
+<section class="card"><div class="section-title">🏃 Cardio — esteira</div><div class="muted" style="margin-bottom:12px">Registre os minutos feitos depois da musculação.</div><div class="row"><input id="cardioInput" type="number" min="0" max="180" placeholder="Minutos"><button class="btn" id="saveCardio">Registrar</button></div><div class="muted" id="cardioStatus" style="margin-top:10px">Nenhum cardio registrado.</div></section>
+<section class="card"><div class="section-title">📅 Resumo da rotina</div>
+<div class="routine"><span>Segunda</span><span>Peito, ombros e tríceps</span></div><div class="routine"><span>Terça</span><span>Costas e bíceps</span></div><div class="routine"><span>Quarta</span><span>Pernas e abdômen</span></div><div class="routine"><span>Quinta</span><span>Peito, costas e braços</span></div><div class="routine"><span>Sexta</span><span>Pernas e ombros</span></div><div class="routine"><span>Fim de semana</span><span>Recuperação</span></div>
+</section>
+<section class="card notice"><strong style="color:var(--text)">Atenção ao joelho:</strong> o agachamento foi retirado da ficha. Não force exercícios que provoquem dor. Peça ao professor para adaptar a ficha e procure avaliação de um profissional de saúde se o desconforto persistir. As cargas e a seleção dos exercícios devem ser ajustadas com orientação presencial.</section>
+<button class="btn secondary" id="resetWeek" style="width:100%">Reiniciar semana inteira</button><div class="footer">Seus registros ficam salvos neste navegador, neste dispositivo.</div>
+<script>
+const plans=[
+ {name:'Peito, ombros e tríceps',label:'SEGUNDA-FEIRA',items:[['Supino máquina','3 × 10'],['Supino inclinado halteres','3 × 10'],['Crucifixo máquina','2 × 12'],['Desenvolvimento máquina','2 × 10'],['Elevação lateral','2 × 12'],['Tríceps polia','2 × 12']]},
+ {name:'Costas e bíceps',label:'TERÇA-FEIRA',items:[['Puxada frontal','3 × 10'],['Remada baixa','3 × 10'],['Remada máquina','2 × 12'],['Pullover polia','2 × 12'],['Rosca direta','2 × 10'],['Rosca martelo','2 × 12']]},
+ {name:'Pernas e abdômen',label:'QUARTA-FEIRA',items:[['Leg press','3 × 12'],['Cadeira extensora','2 × 12'],['Mesa flexora','3 × 12'],['Panturrilha máquina','2 × 15'],['Prancha','2 × 20–30 s'],['Dead bug','2 × 10']]},
+ {name:'Peito, costas e braços',label:'QUINTA-FEIRA',items:[['Supino inclinado máquina','3 × 10'],['Crucifixo polia','2 × 12'],['Puxada neutra','3 × 10'],['Remada articulada','2 × 12'],['Rosca alternada','2 × 12'],['Tríceps corda','2 × 12']]},
+ {name:'Pernas e ombros',label:'SEXTA-FEIRA',items:[['Leg press','3 × 12'],['Mesa flexora','3 × 12'],['Cadeira extensora','2 × 12'],['Cadeira abdutora','2 × 12'],['Elevação lateral','3 × 12'],['Desenvolvimento máquina','2 × 10']]}
+];
+let day=0,checks=plans.map(p=>p.items.map(()=>false)),cardio=plans.map(()=>0),seconds=90,remaining=90,timer=null;
+try{const d=JSON.parse(localStorage.getItem('pt27-progress'));if(d&&d.checks?.length===5&&d.cardio?.length===5){checks=d.checks.map((a,i)=>plans[i].items.map((_,j)=>!!a[j]));cardio=d.cardio.map(x=>Math.max(0,Number(x)||0))}}catch(e){}
+const $=id=>document.getElementById(id),save=()=>{try{localStorage.setItem('pt27-progress',JSON.stringify({checks,cardio}))}catch(e){}};
+function stats(){let total=checks.reduce((a,b)=>a+b.filter(Boolean).length,0),all=plans.reduce((a,p)=>a+p.items.length,0),done=checks.filter(a=>a.every(Boolean)).length,mins=cardio.reduce((a,b)=>a+b,0),pct=Math.round(total/all*100);$('daysDone').textContent=done+'/5';$('exDone').textContent=total;$('cardioTotal').textContent=mins+' min';$('percent').textContent=pct+'%';$('weekFill').style.width=pct+'%';$('weekMessage').textContent=total+' de '+all+' exercícios marcados.';$('cardioStatus').textContent=mins?mins+' minutos registrados nesta semana.':'Nenhum cardio registrado nesta semana.'}
+function render(){ $('dayButtons').innerHTML=plans.map((p,i)=>`<button class="day ${i===day?'active':''}" data-day="${i}">${['SEG','TER','QUA','QUI','SEX'][i]}${checks[i].every(Boolean)?' ✓':''}</button>`).join('');document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{day=+b.dataset.day;render()});$('dayLabel').textContent=plans[day].label;$('dayTitle').textContent=plans[day].name;$('exerciseList').innerHTML=plans[day].items.map((it,i)=>`<label class="exercise ${checks[day][i]?'done':''}"><input type="checkbox" data-ex="${i}" ${checks[day][i]?'checked':''}><span><strong>${it[0]}</strong><small>${it[1]}</small></span></label>`).join('');document.querySelectorAll('[data-ex]').forEach(c=>c.onchange=()=>{checks[day][+c.dataset.ex]=c.checked;save();render()});let n=checks[day].filter(Boolean).length,t=plans[day].items.length;$('dayCount').textContent=n+'/'+t+' exercícios';$('dayFill').style.width=(n/t*100)+'%';$('cardioInput').value=cardio[day]||'';stats()}
+function stop(){if(timer){clearInterval(timer);timer=null}}function clock(){ $('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+document.querySelectorAll('[data-seconds]').forEach(b=>b.onclick=()=>{stop();seconds=+b.dataset.seconds;remaining=seconds;clock();$('timerStatus').textContent='Descanso definido: '+seconds+' segundos.'});
+$('startTimer').onclick=()=>{if(timer)return;if(remaining<=0)remaining=seconds;$('timerStatus').textContent='Descansando...';timer=setInterval(()=>{remaining--;clock();if(remaining<=0){stop();$('timerStatus').textContent='Descanso concluído!'}} ,1000)};
+$('pauseTimer').onclick=()=>{stop();$('timerStatus').textContent='Cronômetro pausado.'};$('resetTimer').onclick=()=>{stop();remaining=seconds;clock();$('timerStatus').textContent='Cronômetro zerado.'};
+$('saveCardio').onclick=()=>{let v=Number($('cardioInput').value);if(!Number.isInteger(v)||v<0||v>180){$('cardioStatus').textContent='Informe um valor entre 0 e 180 minutos.';return}cardio[day]=v;save();stats()};
+$('resetDay').onclick=()=>{checks[day]=plans[day].items.map(()=>false);save();render()};
+$('resetWeek').onclick=()=>{if(confirm('Apagar todo o progresso desta semana?')){checks=plans.map(p=>p.items.map(()=>false));cardio=plans.map(()=>0);save();render()}};
+render();clock();
+</script>
+</body></html>
